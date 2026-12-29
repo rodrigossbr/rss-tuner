@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/controllers/tuner_controller.dart';
+import '../../core/i18n/app_i18n.dart';
 import '../../core/models/neon_theme_preset.dart';
 import '../widgets/digital_radio_display.dart';
 import '../widgets/neon_theme_picker.dart';
@@ -22,6 +23,7 @@ class TunerHomePage extends StatelessWidget {
       builder: (context, _) {
         final neon = controller.theme;
         final snap = controller.snapshot;
+        final s = controller.strings;
 
         return Scaffold(
           backgroundColor: neon.chassis,
@@ -30,7 +32,10 @@ class TunerHomePage extends StatelessWidget {
               children: <Widget>[
                 _TopHeaderBar(
                   theme: neon,
+                  lang: controller.lang,
+                  strings: s,
                   syncing: controller.syncingCatalog,
+                  onToggleLang: controller.toggleLang,
                   onSync: () async {
                     final updated = await controller.syncRemoteCatalog();
                     if (!context.mounted) {
@@ -39,9 +44,7 @@ class TunerHomePage extends StatelessWidget {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(
-                          updated
-                              ? 'Catálogo de streams sincronizado com sucesso!'
-                              : 'Usando catálogo local verificado (sem alterações remotas).',
+                          updated ? s.syncSuccessSnack : s.syncLocalSnack,
                         ),
                       ),
                     );
@@ -63,6 +66,7 @@ class TunerHomePage extends StatelessWidget {
                             );
                             final rack = StationRackList(
                               theme: neon,
+                              strings: s,
                               selectedState: controller.selectedState,
                               onSelectState: controller.setStateFilter,
                               favoritesOnly: controller.favoritesOnly,
@@ -124,17 +128,24 @@ class TunerHomePage extends StatelessWidget {
 class _TopHeaderBar extends StatelessWidget {
   const _TopHeaderBar({
     required this.theme,
+    required this.lang,
+    required this.strings,
     required this.syncing,
+    required this.onToggleLang,
     required this.onSync,
   });
 
   final NeonThemePreset theme;
+  final AppLang lang;
+  final AppStrings strings;
   final bool syncing;
+  final VoidCallback onToggleLang;
   final VoidCallback onSync;
 
   @override
   Widget build(BuildContext context) {
     final narrow = MediaQuery.sizeOf(context).width < 520;
+    final isPt = lang == AppLang.pt;
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: narrow ? 12 : 16,
@@ -176,7 +187,7 @@ class _TopHeaderBar extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Digital Neon FM • Região Sul (RS • SC • PR) • Android Auto & CarPlay',
+                      strings.headerSubtitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -187,9 +198,63 @@ class _TopHeaderBar extends StatelessWidget {
                   ],
                 ),
               ),
+              const SizedBox(width: 8),
+              Tooltip(
+                message: strings.switchLangTooltip,
+                child: InkWell(
+                  key: const Key('lang_toggle'),
+                  borderRadius: BorderRadius.circular(8),
+                  onTap: onToggleLang,
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: narrow ? 7 : 9,
+                      vertical: narrow ? 4 : 5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.05),
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(
+                        color: theme.primary.withValues(alpha: 0.45),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Text(
+                          'PT',
+                          style: TextStyle(
+                            fontFamily: 'monospace',
+                            fontSize: narrow ? 10 : 11,
+                            fontWeight: FontWeight.w800,
+                            color: isPt ? theme.primary : Colors.white54,
+                          ),
+                        ),
+                        Text(
+                          ' | ',
+                          style: TextStyle(
+                            fontFamily: 'monospace',
+                            fontSize: narrow ? 10 : 11,
+                            color: Colors.white24,
+                          ),
+                        ),
+                        Text(
+                          'EN',
+                          style: TextStyle(
+                            fontFamily: 'monospace',
+                            fontSize: narrow ? 10 : 11,
+                            fontWeight: FontWeight.w800,
+                            color: !isPt ? theme.primary : Colors.white54,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 6),
               if (narrow)
                 IconButton(
-                  tooltip: syncing ? 'Sincronizando...' : 'Sincronizar Links',
+                  tooltip: syncing ? strings.syncingLinks : strings.syncLinks,
                   visualDensity: VisualDensity.compact,
                   onPressed: syncing ? null : onSync,
                   icon: syncing
@@ -223,7 +288,7 @@ class _TopHeaderBar extends StatelessWidget {
                         )
                       : const Icon(Icons.sync_rounded, size: 15),
                   label: Text(
-                    syncing ? 'Sincronizando...' : 'Sincronizar Links',
+                    syncing ? strings.syncingLinks : strings.syncLinks,
                     style: const TextStyle(fontSize: 12),
                   ),
                 ),
@@ -250,6 +315,7 @@ class _HeadUnitColumn extends StatelessWidget {
   Widget build(BuildContext context) {
     final snap = controller.snapshot;
     final current = snap.currentStation;
+    final s = controller.strings;
 
     return Container(
       padding: EdgeInsets.all(compact ? 10 : 14),
@@ -267,6 +333,7 @@ class _HeadUnitColumn extends StatelessWidget {
             theme: neon,
             snapshot: snap,
             catalogSource: controller.catalogSource,
+            strings: s,
             compact: compact,
           ),
           SizedBox(height: compact ? 6 : 8),
@@ -276,7 +343,7 @@ class _HeadUnitColumn extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
               _TransportButton(
-                tooltip: 'Estação anterior',
+                tooltip: s.prevStationTooltip,
                 icon: Icons.skip_previous_rounded,
                 theme: neon,
                 compact: compact,
@@ -314,7 +381,7 @@ class _HeadUnitColumn extends StatelessWidget {
               ),
               SizedBox(width: compact ? 8 : 12),
               _TransportButton(
-                tooltip: 'Parar',
+                tooltip: s.stopTooltip,
                 icon: Icons.stop_rounded,
                 theme: neon,
                 compact: compact,
@@ -322,7 +389,7 @@ class _HeadUnitColumn extends StatelessWidget {
               ),
               SizedBox(width: compact ? 8 : 12),
               _TransportButton(
-                tooltip: 'Próxima estação',
+                tooltip: s.nextStationTooltip,
                 icon: Icons.skip_next_rounded,
                 theme: neon,
                 compact: compact,
@@ -332,8 +399,8 @@ class _HeadUnitColumn extends StatelessWidget {
                 SizedBox(width: compact ? 8 : 12),
                 _TransportButton(
                   tooltip: controller.isFavorite(current.id)
-                      ? 'Remover dos favoritos'
-                      : 'Salvar nos favoritos',
+                      ? s.removeFavTooltip
+                      : s.addFavTooltip,
                   icon: controller.isFavorite(current.id)
                       ? Icons.favorite_rounded
                       : Icons.favorite_border_rounded,
@@ -359,7 +426,7 @@ class _HeadUnitColumn extends StatelessWidget {
                     width: compact ? 28 : 34,
                     height: compact ? 24 : 30,
                   ),
-                  tooltip: snap.muted ? 'Ativar som' : 'Silenciar',
+                  tooltip: snap.muted ? s.unmuteTooltip : s.muteTooltip,
                   onPressed: controller.toggleMute,
                   icon: Icon(
                     snap.muted || snap.volume == 0
@@ -410,6 +477,7 @@ class _HeadUnitColumn extends StatelessWidget {
           // 6-Slot Car Stereo Presets
           PresetMemoryBar(
             theme: neon,
+            strings: s,
             currentStationId: current?.id,
             stationForSlot: controller.stationForPreset,
             compact: compact,
@@ -421,7 +489,7 @@ class _HeadUnitColumn extends StatelessWidget {
               }
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: Text('${current.shortName} salva na memória M$slot!'),
+                  content: Text('${current.shortName} ${s.presetSavedSnackSuffix} M$slot!'),
                 ),
               );
             },
@@ -433,7 +501,7 @@ class _HeadUnitColumn extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
               Text(
-                compact ? 'NEON' : 'ILUMINAÇÃO NEON',
+                compact ? s.neonLabelCompact : s.neonLabel,
                 style: TextStyle(
                   fontFamily: 'monospace',
                   fontSize: compact ? 10 : 10.5,

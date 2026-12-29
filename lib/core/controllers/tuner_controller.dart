@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../audio/carplay_bridge_service.dart';
 import '../audio/radio_audio_engine.dart';
+import '../i18n/app_i18n.dart';
 import '../models/neon_theme_preset.dart';
 import '../models/radio_station.dart';
 import '../models/tuner_state.dart';
@@ -33,8 +34,9 @@ class TunerController extends ChangeNotifier {
   TunerSnapshot _snapshot = const TunerSnapshot();
   String _selectedState = 'ALL';
   bool _favoritesOnly = false;
+  AppLang _lang = AppLang.pt;
+  bool _catalogSyncedRemotely = false;
   String _catalogUpdatedAt = '';
-  String _catalogSource = 'Catálogo Local';
   bool _syncingCatalog = false;
   bool _ready = false;
   bool _disposed = false;
@@ -53,8 +55,12 @@ class TunerController extends ChangeNotifier {
   TunerSnapshot get snapshot => _snapshot;
   String get selectedState => _selectedState;
   bool get favoritesOnly => _favoritesOnly;
+  AppLang get lang => _lang;
+  AppStrings get strings => AppStrings.of(_lang);
   String get catalogUpdatedAt => _catalogUpdatedAt;
-  String get catalogSource => _catalogSource;
+  String get catalogSource => _catalogSyncedRemotely
+      ? strings.catalogSourceSynced
+      : strings.catalogSourceLocal;
   bool get syncingCatalog => _syncingCatalog;
   bool get ready => _ready;
 
@@ -78,10 +84,22 @@ class TunerController extends ChangeNotifier {
     _favoriteIds = Set<String>.from(prefs.favoriteIds);
     _presetSlots = Map<int, String>.from(prefs.presetSlots);
 
+    final urlLang = AppLang.detectFromUrl();
+    final savedLang = AppLang.parse(prefs.langCode);
+    if (urlLang != null) {
+      _lang = urlLang;
+      await _preferencesService.saveLangCode(urlLang.code);
+    } else if (savedLang != null) {
+      _lang = savedLang;
+    } else {
+      final deviceLang = PlatformDispatcher.instance.locale.languageCode;
+      _lang = deviceLang.toLowerCase().startsWith('pt') ? AppLang.pt : AppLang.en;
+    }
+
     final initialCatalog = await _catalogService.loadInitialCatalog();
     _stations = initialCatalog.stations;
     _catalogUpdatedAt = initialCatalog.updatedAt;
-    _catalogSource = 'Base Embarcada • Cache Local';
+    _catalogSyncedRemotely = false;
 
     final initialStation = _findStation(prefs.lastStationId) ??
         (_stations.isNotEmpty ? _stations.first : null);
@@ -141,7 +159,7 @@ class TunerController extends ChangeNotifier {
 
       _stations = remote.stations;
       _catalogUpdatedAt = remote.updatedAt;
-      _catalogSource = 'Sincronizado (Auto-Update)';
+      _catalogSyncedRemotely = true;
 
       final currentId = _snapshot.currentStation?.id;
       if (currentId != null) {
@@ -171,6 +189,18 @@ class TunerController extends ChangeNotifier {
     _favoritesOnly = !_favoritesOnly;
     notifyListeners();
   }
+
+  Future<void> setLang(AppLang next) async {
+    if (_lang == next) {
+      return;
+    }
+    _lang = next;
+    AppLang.syncUrlParam(next);
+    notifyListeners();
+    await _preferencesService.saveLangCode(next.code);
+  }
+
+  Future<void> toggleLang() => setLang(_lang == AppLang.pt ? AppLang.en : AppLang.pt);
 
   Future<void> setTheme(NeonThemePreset preset) async {
     _theme = preset;
@@ -397,7 +427,8 @@ class TunerController extends ChangeNotifier {
 
     _snapshot = _snapshot.copyWith(
       status: PlaybackStatus.error,
-      errorMessage: 'Sinal indisponível em ${station.shortName}. Tente Sincronizar Links.',
+      errorMessage:
+          '${strings.streamUnavailablePrefix} ${station.shortName}. ${strings.streamUnavailableSuffix}',
     );
     notifyListeners();
     return false;

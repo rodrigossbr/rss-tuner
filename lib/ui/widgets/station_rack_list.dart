@@ -1,11 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/i18n/app_i18n.dart';
 import '../../core/models/neon_theme_preset.dart';
 import '../../core/models/radio_station.dart';
 
 class StationRackList extends StatefulWidget {
   const StationRackList({
     required this.theme,
+    required this.strings,
     required this.selectedState,
     required this.onSelectState,
     required this.favoritesOnly,
@@ -21,6 +23,7 @@ class StationRackList extends StatefulWidget {
   });
 
   final NeonThemePreset theme;
+  final AppStrings strings;
   final String selectedState;
   final ValueChanged<String> onSelectState;
   final bool favoritesOnly;
@@ -50,6 +53,7 @@ class _StationRackListState extends State<StationRackList> {
   Widget build(BuildContext context) {
     final theme = widget.theme;
     final stations = widget.stations;
+    final s = widget.strings;
 
     final Widget listBody;
     if (stations.isEmpty) {
@@ -57,7 +61,7 @@ class _StationRackListState extends State<StationRackList> {
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 28),
           child: Text(
-            'Nenhuma emissora neste filtro.',
+            s.emptyFilterMessage,
             style: TextStyle(color: Colors.white.withValues(alpha: 0.65)),
           ),
         ),
@@ -190,7 +194,7 @@ class _StationRackListState extends State<StationRackList> {
                     ),
                     IconButton(
                       visualDensity: VisualDensity.compact,
-                      tooltip: fav ? 'Remover dos favoritos' : 'Favoritar estação',
+                      tooltip: fav ? s.removeFavTooltip : s.favoriteStationTooltip,
                       onPressed: () => widget.onToggleFavorite(station.id),
                       icon: Icon(
                         fav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
@@ -240,7 +244,7 @@ class _StationRackListState extends State<StationRackList> {
             children: <Widget>[
               Flexible(
                 child: Text(
-                  'ESTAÇÕES (${stations.length})',
+                  '${s.stationsHeading} (${stations.length})',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -258,8 +262,8 @@ class _StationRackListState extends State<StationRackList> {
                 children: <Widget>[
                   Tooltip(
                     message: widget.favoritesOnly
-                        ? 'Mostrando apenas favoritas (clique para ver todas)'
-                        : 'Mostrar apenas favoritas',
+                        ? s.favoritesOnlyOnTooltip
+                        : s.favoritesOnlyOffTooltip,
                     child: InkWell(
                       key: const Key('favorites_only_toggle'),
                       borderRadius: BorderRadius.circular(9),
@@ -292,6 +296,7 @@ class _StationRackListState extends State<StationRackList> {
                   const SizedBox(width: 6),
                   _StateSelectorPills(
                     theme: theme,
+                    allLabel: s.stateAllLabel,
                     selectedState: widget.selectedState,
                     onSelectState: widget.onSelectState,
                   ),
@@ -313,18 +318,20 @@ class _StationRackListState extends State<StationRackList> {
 class _StateSelectorPills extends StatelessWidget {
   const _StateSelectorPills({
     required this.theme,
+    required this.allLabel,
     required this.selectedState,
     required this.onSelectState,
   });
 
   final NeonThemePreset theme;
+  final String allLabel;
   final String selectedState;
   final ValueChanged<String> onSelectState;
 
   @override
   Widget build(BuildContext context) {
-    const items = <(String, String)>[
-      ('ALL', 'Sul'),
+    final items = <(String, String)>[
+      ('ALL', allLabel),
       ('RS', 'RS'),
       ('SC', 'SC'),
       ('PR', 'PR'),

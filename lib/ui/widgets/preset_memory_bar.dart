@@ -1,11 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/i18n/app_i18n.dart';
 import '../../core/models/neon_theme_preset.dart';
 import '../../core/models/radio_station.dart';
 
 class PresetMemoryBar extends StatelessWidget {
   const PresetMemoryBar({
     required this.theme,
+    required this.strings,
     required this.currentStationId,
     required this.stationForSlot,
     required this.onTapSlot,
@@ -15,6 +17,7 @@ class PresetMemoryBar extends StatelessWidget {
   });
 
   final NeonThemePreset theme;
+  final AppStrings strings;
   final String? currentStationId;
   final RadioStation? Function(int slot) stationForSlot;
   final ValueChanged<int> onTapSlot;
@@ -35,8 +38,8 @@ class PresetMemoryBar extends StatelessWidget {
               padding: EdgeInsets.only(right: index < 5 ? 5 : 0),
               child: Tooltip(
                 message: station != null
-                    ? 'M$slot: ${station.name} (${station.frequency}) — Segure para salvar'
-                    : 'M$slot vazio — Segure para salvar estação atual',
+                    ? 'M$slot: ${station.name} (${station.frequency}) — ${strings.presetTooltipOverwrite}'
+                    : 'M$slot ${strings.presetTooltipEmpty}',
                 child: Material(
                   color: Colors.transparent,
                   child: InkWell(
@@ -103,7 +106,7 @@ class PresetMemoryBar extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: <Widget>[
             Text(
-              'MEMÓRIAS RÁPIDAS (M1–M6)',
+              strings.presetsHeading,
               style: TextStyle(
                 fontFamily: 'monospace',
                 fontSize: 11,
@@ -113,7 +116,7 @@ class PresetMemoryBar extends StatelessWidget {
               ),
             ),
             Text(
-              'Segure para salvar a estação atual',
+              strings.presetsHint,
               style: TextStyle(
                 fontSize: 11,
                 color: Colors.white.withValues(alpha: 0.50),
@@ -157,8 +160,8 @@ class PresetMemoryBar extends StatelessWidget {
 
     return Tooltip(
       message: station != null
-          ? 'M$slot: ${station.name} (${station.frequency} ${station.band}) — Segure para sobrescrever'
-          : 'M$slot vazio — Segure para salvar estação atual',
+          ? 'M$slot: ${station.name} (${station.frequency} ${station.band}) — ${strings.presetTooltipOverwrite}'
+          : 'M$slot ${strings.presetTooltipEmpty}',
       child: Material(
         color: Colors.transparent,
         child: InkWell(
@@ -214,7 +217,7 @@ class PresetMemoryBar extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  station?.shortName ?? 'Vazio',
+                  station?.shortName ?? strings.presetEmptyLabel,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(

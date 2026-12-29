@@ -6,7 +6,7 @@
   <p><a href="./README.md">Read in English</a></p>
 
   [![Versão](https://img.shields.io/badge/Vers%C3%A3o-1.0.0-brightgreen?style=flat-square)](./CHANGELOG.md)
-  [![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-tuner/)
+  [![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-tuner/?lang=pt)
   [![CI](https://img.shields.io/github/actions/workflow/status/rodrigossbr/rss-tuner/ci.yml?branch=master&style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/rodrigossbr/rss-tuner/actions/workflows/ci.yml)
   [![Auto-Sync](https://img.shields.io/github/actions/workflow/status/rodrigossbr/rss-tuner/update-stations.yml?branch=master&style=flat-square&logo=githubactions&logoColor=white&label=Auto-Sync%20Links)](https://github.com/rodrigossbr/rss-tuner/actions/workflows/update-stations.yml)
   [![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev/)

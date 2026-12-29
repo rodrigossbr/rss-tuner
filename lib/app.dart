@@ -46,7 +46,7 @@ class _RssTunerAppState extends State<RssTunerApp> {
       builder: (context, _) {
         final neon = _controller.theme;
         return MaterialApp(
-          title: 'RSS Tuner — Rádio Digital Neon',
+          title: _controller.strings.appTitle,
           debugShowCheckedModeBanner: false,
           theme: ThemeData(
             useMaterial3: true,

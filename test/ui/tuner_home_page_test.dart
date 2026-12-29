@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:rss_tuner/app.dart';
 import 'package:rss_tuner/core/controllers/tuner_controller.dart';
+import 'package:rss_tuner/core/i18n/app_i18n.dart';
 import 'package:rss_tuner/core/services/station_catalog_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -27,6 +28,7 @@ void main() {
     );
     addTearDown(controller.dispose);
     await tester.runAsync(controller.initialize);
+    await tester.runAsync(() => controller.setLang(AppLang.pt));
 
     await tester.pumpWidget(RssTunerApp(controller: controller));
     await tester.pump();
@@ -36,6 +38,19 @@ void main() {
     expect(find.text('MEMÓRIAS RÁPIDAS (M1–M6)'), findsOneWidget);
     // Exactly 1 Scrollable in the entire screen: only the stations list!
     expect(find.byType(Scrollable), findsOneWidget);
+
+    // Toggle PT -> EN and verify English strings render live
+    await tester.tap(find.byKey(const Key('lang_toggle')));
+    await tester.pump();
+    expect(controller.lang, AppLang.en);
+    expect(find.text('QUICK PRESETS (M1–M6)'), findsOneWidget);
+    expect(find.text('STATIONS (40)'), findsOneWidget);
+
+    // Toggle back EN -> PT
+    await tester.tap(find.byKey(const Key('lang_toggle')));
+    await tester.pump();
+    expect(controller.lang, AppLang.pt);
+    expect(find.text('MEMÓRIAS RÁPIDAS (M1–M6)'), findsOneWidget);
 
     // Switch Neon color theme to Synthwave (icon-only neon swatch)
     await tester.tap(find.byKey(const Key('neon_theme_synthwave')));

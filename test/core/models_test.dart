@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rss_tuner/core/i18n/app_i18n.dart';
 import 'package:rss_tuner/core/models/neon_theme_preset.dart';
 import 'package:rss_tuner/core/models/radio_station.dart';
 import 'package:rss_tuner/core/models/tuner_state.dart';
@@ -64,6 +65,21 @@ void main() {
       );
       expect(withErr.errorMessage, 'Falha');
       expect(withErr.copyWith(clearError: true).errorMessage, isNull);
+    });
+  });
+
+  group('AppLang & AppStrings', () {
+    test('parses ?lang= query params cleanly and resolves PT/EN dictionaries', () {
+      expect(AppLang.parse('pt'), AppLang.pt);
+      expect(AppLang.parse('pt-BR'), AppLang.pt);
+      expect(AppLang.parse('en'), AppLang.en);
+      expect(AppLang.parse('en-US'), AppLang.en);
+      expect(AppLang.parse('fr'), isNull);
+      expect(AppLang.detectFromUrl(Uri.parse('https://rodrigossbr.github.io/rss-tuner/?lang=en')), AppLang.en);
+      expect(AppLang.detectFromUrl(Uri.parse('https://rodrigossbr.github.io/rss-tuner/?lang=pt')), AppLang.pt);
+      expect(AppLang.detectFromUrl(Uri.parse('https://rodrigossbr.github.io/rss-tuner/')), isNull);
+      expect(AppStrings.of(AppLang.pt).syncLinks, 'Sincronizar Links');
+      expect(AppStrings.of(AppLang.en).syncLinks, 'Sync Links');
     });
   });
 }

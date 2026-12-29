@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/i18n/app_i18n.dart';
 import '../../core/models/neon_theme_preset.dart';
 import '../../core/models/tuner_state.dart';
 
@@ -10,6 +11,7 @@ class DigitalRadioDisplay extends StatefulWidget {
     required this.theme,
     required this.snapshot,
     required this.catalogSource,
+    required this.strings,
     this.compact = false,
     super.key,
   });
@@ -17,6 +19,7 @@ class DigitalRadioDisplay extends StatefulWidget {
   final NeonThemePreset theme;
   final TunerSnapshot snapshot;
   final String catalogSource;
+  final AppStrings strings;
   final bool compact;
 
   @override
@@ -66,13 +69,14 @@ class _DigitalRadioDisplayState extends State<DigitalRadioDisplay>
     final neon = widget.theme;
     final station = widget.snapshot.currentStation;
     final status = widget.snapshot.status;
+    final s = widget.strings;
 
     final statusLabel = switch (status) {
-      PlaybackStatus.playing => 'ON AIR • LIVE',
-      PlaybackStatus.buffering => 'SINTONIZANDO...',
-      PlaybackStatus.paused => 'PAUSADO',
-      PlaybackStatus.error => 'SINAL INDISPONÍVEL',
-      PlaybackStatus.idle => 'STANDBY',
+      PlaybackStatus.playing => s.statusOnAir,
+      PlaybackStatus.buffering => s.statusTuning,
+      PlaybackStatus.paused => s.statusPaused,
+      PlaybackStatus.error => s.statusError,
+      PlaybackStatus.idle => s.statusStandby,
     };
 
     final statusColor = switch (status) {
@@ -188,7 +192,7 @@ class _DigitalRadioDisplayState extends State<DigitalRadioDisplay>
                     ),
                     SizedBox(height: compact ? 2 : 4),
                     Text(
-                      station?.name ?? 'Selecione uma rádio',
+                      station?.name ?? s.selectStationPrompt,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -203,7 +207,7 @@ class _DigitalRadioDisplayState extends State<DigitalRadioDisplay>
                       Text(
                         station != null
                             ? '${station.city}/${station.state} • ${station.group} — ${station.tagline}'
-                            : 'Região Sul (RS • SC • PR) • Streaming ao vivo',
+                            : s.defaultDisplaySubtitle,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -215,7 +219,7 @@ class _DigitalRadioDisplayState extends State<DigitalRadioDisplay>
                       Text(
                         station != null
                             ? '${station.city}/${station.state} • ${station.group}'
-                            : 'Região Sul (RS • SC • PR)',
+                            : s.defaultDisplaySubtitleCompact,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
