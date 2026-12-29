@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-29T13:30:00Z",
+  "source": "Grupo RBS (RS) & NSC Comunicação (SC) — Verified Live Streams",
+  "stations": [
+    {
+      "id": "gaucha-poa",
+      "name": "Rádio Gaúcha",
+      "shortName": "Gaúcha POA",
+      "network": "Gaúcha",
+      "group": "Grupo RBS",
+      "state": "RS",
+      "frequency": "93.7",
+      "band": "FM",
+      "city": "Porto Alegre",
+      "region": "Metropolitana",
+      "tagline": "Jornalismo, esporte e ao vivo 24h",
+      "streamUrl": "https://liverdgaupoa.rbsdirect.com.br/primary/gaucha_rbs.sdp/playlist.m3u8",
+      "backupUrls": [
+        "https://1132747t.ha.azioncdn.net/primary/gaucha_rbs.sdp/playlist.m3u8"
+      ],
+      "radioBrowserUuid": "02fb63e7-410d-4dcb-a85f-1665cbd67a83",
+      "codec": "AAC HLS"
+    },
+    {
+      "id": "atlantida-poa",
+      "name": "Atlântida FM POA",
+      "shortName": "Atlântida POA",
+      "network": "Atlântida",
+      "group": "Grupo RBS",
+      "state": "RS",
+      "frequency": "94.3",
+      "band": "FM",
+      "city": "Porto Alegre",
+      "region": "Metropolitana",
+      "tagline": "A rádio da nossa vida — Pop, Rock & Entretenimento",
+      "streamUrl": "https://playerservices.streamtheworld.com/api/livestream-redirect/RBS_RADIOSAAC.m3u8",
+      "backupUrls": [
+        "https://liverdatlsc.rbsdirect.com.br/primary/atl_scr.sdp/playlist.m3u8",
+        "https://1852747t.ha.azioncdn.net/primary/atl_scr.sdp/playlist.m3u8"
+      ],
+      "radioBrowserUuid": "388cf178-1497-40da-a8c0-f2155362a6dd",
+      "codec": "AAC HLS"
+    },
+    {
+      "id": "92-fm",
+      "name": "Rádio 92 FM",
+      "shortName": "92 FM",
+      "network": "92 FM",
+      "group": "Grupo RBS",
+      "state": "RS",
+      "frequency": "92.1",
+      "band": "FM",
+      "city": "Porto Alegre",
+      "region": "Metropolitana",
+      "tagline": "Sucessos populares, sertanejo e alegria no ar",
+      "streamUrl": "https://liverd92fm.rbsdirect.com.br/primary/92fm.sdp/playlist.m3u8",
+      "backupUrls": [
+        "https://1592747t.ha.azioncdn.net/primary/92fm.sdp/playlist.m3u8"
+      ],
+      "radioBrowserUuid": "7c0bdad6-cb94-11e9-8502-52543be04c81",
+      "codec": "AAC HLS"
+    },
+    {
+      "id": "102-3-fm",
+      "name": "102.3 FM",
+      "shortName": "102.3 FM",
+      "network": "102.3 FM",
+      "group": "Grupo RBS",
+      "state": "RS",
+      "frequency": "102.3",
+      "band": "FM",
+      "city": "Porto Alegre",
+      "region": "Metropolitana",
+      "tagline": "A rádio que a música escolher — Adulto Contemporâneo & Indie",
+      "streamUrl": "https://liverd102fm.rbsdirect.com.br/primary/ita_poa.sdp/playlist.m3u8",
+      "backupUrls": [
+        "https://1192747t.ha.azioncdn.net/primary/ita_poa.sdp/playlist.m3u8"
+      ],
+      "radioBrowserUuid": "0f9b53ac-460c-4ad1-8fdc-aee4f446fafd",
+      "codec": "AAC HLS"
+    },
+    {
+      "id": "gaucha-serra",
+      "name": "Rádio Gaúcha Serra",
+      "shortName": "Gaúcha Serra",
+      "network": "Gaúcha",
+      "group": "Grupo RBS",
+      "state": "RS",
+      "frequency": "102.7",
+      "band": "FM",
+      "city": "Caxias do Sul",
+      "region": "Serra",
+      "tagline": "Cobertura local da Serra Gaúcha e rede Gaúcha",
+      "streamUrl": "https://liverdgauserra.rbsdirect.com.br/primary/gau_serra.sdp/playlist.m3u8",
+      "backupUrls": [
+        "https://1132747t.ha.azioncdn.net/primary/gau_serra.sdp/playlist.m3u8",
+        "https://liverdgaupoa.rbsdirect.com.br/primary/gaucha_rbs.sdp/playlist.m3u8"
+      ],
+      "radioBrowserUuid": "cc2142dc-ac7c-4ce2-a760-e909f1d890e4",
+      "codec": "AAC HLS"
+    },
+    {
+      "id": "gaucha-zona-sul",
+      "name": "Rádio Gaúcha Zona Sul",
+      "shortName": "Gaúcha Z. Sul",
+      "network": "Gaúcha",
+      "group": "Grupo RBS",
+      "state": "RS",
+      "frequency": "102.1",
+      "band": "FM",
+      "city": "Pelotas / Rio Grande",
+      "region": "Zona Sul",
+      "tagline": "Notícias e esporte da Zona Sul do Estado",
+      "streamUrl": "https://liverdgauzs.rbsdirect.com.br/primary/gau_zs.sdp/playlist.m3u8",
+      "backupUrls": [
+        "https://1132747t.ha.azioncdn.net/primary/gau_zs.sdp/playlist.m3u8",
+        "https://liverdgaupoa.rbsdirect.com.br/primary/gaucha_rbs.sdp/playlist.m3u8"
+      ],
+      "radioBrowserUuid": "",
+      "codec": "AAC HLS"
+    },
+    {
+      "id": "gaucha-santa-maria",
+      "name": "Rádio Gaúcha Santa Maria",
+      "shortName": "Gaúcha SM",
+      "network": "Gaúcha",
+      "group": "Grupo RBS",
+      "state": "RS",
+      "frequency": "105.7",
+      "band": "FM",
+      "city": "Santa Maria",
+      "region": "Centro",
+      "tagline": "Jornalismo regional do coração do Rio Grande",
+      "streamUrl": "https://liverdgausm.rbsdirect.com.br/primary/gau_centro.sdp/playlist.m3u8",
+      "backupUrls": [
+        "https://1132747t.ha.azioncdn.net/primary/gau_centro.sdp/playlist.m3u8",
+        "https://liverdgaupoa.rbsdirect.com.br/primary/gaucha_rbs.sdp/playlist.m3u8"
+      ],
+      "radioBrowserUuid": "",
+      "codec": "AAC HLS"
+    },
+    {
+      "id": "atlantida-serra",
+      "name": "Atlântida Serra",
+      "shortName": "ATL Serra",
+      "network": "Atlântida",
+      "group": "Grupo RBS",
+      "state": "RS",
+      "frequency": "105.7",
+      "band": "FM",
+      "city": "Caxias do Sul",
+      "region": "Serra",
+      "tagline": "Pop, rock e programas locais na Serra Gaúcha",
+      "streamUrl": "https://liverdatlcx.rbsdirect.com.br/primary/atl_cxs.sdp/playlist.m3u8",
+      "backupUrls": [
+        "https://1852747t.ha.azioncdn.net/primary/atl_cxs.sdp/playlist.m3u8",
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/RBS_RADIOSAAC.m3u8"
+      ],
+      "radioBrowserUuid": "",
+      "codec": "AAC HLS"
+    },
+    {
+      "id": "atlantida-zona-sul",
+      "name": "Atlântida Zona Sul",
+      "shortName": "ATL Zona Sul",
+      "network": "Atlântida",
+      "group": "Grupo RBS",
+      "state": "RS",
+      "frequency": "95.3",
+      "band": "FM",
+      "city": "Pelotas / Rio Grande",
+      "region": "Zona Sul",
+      "tagline": "Sinal jovem da Rede Atlântida na Zona Sul",
+      "streamUrl": "https://liverdatlpel.rbsdirect.com.br/primary/atl_pel.sdp/playlist.m3u8",
+      "backupUrls": [
+        "https://1852747t.ha.azioncdn.net/primary/atl_pel.sdp/playlist.m3u8",
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/RBS_RADIOSAAC.m3u8"
+      ],
+      "radioBrowserUuid": "",
+      "codec": "AAC HLS"
+    },
+    {
+      "id": "atlantida-santa-maria",
+      "name": "Atlântida Santa Maria",
+      "shortName": "ATL S. Maria",
+      "network": "Atlântida",
+      "group": "Grupo RBS",
+      "state": "RS",
+      "frequency": "94.3",
+      "band": "FM",
+      "city": "Santa Maria",
+      "region": "Centro",
+      "tagline": "A energia da Atlântida na Região Central",
+      "streamUrl": "https://liverdatlsm.rbsdirect.com.br/primary/atl_sma.sdp/playlist.m3u8",
+      "backupUrls": [
+        "https://1852747t.ha.azioncdn.net/primary/atl_sma.sdp/playlist.m3u8",
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/RBS_RADIOSAAC.m3u8"
+      ],
+      "radioBrowserUuid": "",
+      "codec": "AAC HLS"
+    },
+    {
+      "id": "atlantida-passo-fundo",
+      "name": "Atlântida Passo Fundo",
+      "shortName": "ATL P. Fundo",
+      "network": "Atlântida",
+      "group": "Grupo RBS",
+      "state": "RS",
+      "frequency": "97.1",
+      "band": "FM",
+      "city": "Passo Fundo",
+      "region": "Planalto",
+      "tagline": "Música e entretenimento no Norte do Estado",
+      "streamUrl": "https://liverdatlpf.rbsdirect.com.br/primary/atl_pfu.sdp/playlist.m3u8",
+      "backupUrls": [
+        "https://1852747t.ha.azioncdn.net/primary/atl_pfu.sdp/playlist.m3u8",
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/RBS_RADIOSAAC.m3u8"
+      ],
+      "radioBrowserUuid": "",
+      "codec": "AAC HLS"
+    },
+    {
+      "id": "atlantida-santa-cruz",
+      "name": "Atlântida Santa Cruz",
+      "shortName": "ATL S. Cruz",
+      "network": "Atlântida",
+      "group": "Grupo RBS",
+      "state": "RS",
+      "frequency": "93.3",
+      "band": "FM",
+      "city": "Santa Cruz do Sul",
+      "region": "Vale do Rio Pardo",
+      "tagline": "Atlântida FM no Vale do Rio Pardo",
+      "streamUrl": "https://liverdatlsc.rbsdirect.com.br/primary/atl_scr.sdp/playlist.m3u8",
+      "backupUrls": [
+        "https://1852747t.ha.azioncdn.net/primary/atl_scr.sdp/playlist.m3u8",
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/RBS_RADIOSAAC.m3u8"
+      ],
+      "radioBrowserUuid": "786a5387-e402-40cb-8e54-7c6ba33e50f6",
+      "codec": "AAC HLS"
+    },
+    {
+      "id": "atlantida-floripa",
+      "name": "Atlântida Florianópolis",
+      "shortName": "ATL Floripa",
+      "network": "Atlântida",
+      "group": "NSC Comunicação",
+      "state": "SC",
+      "frequency": "100.9",
+      "band": "FM",
+      "city": "Florianópolis",
+      "region": "Grande Florianópolis",
+      "tagline": "NSC Comunicação — Pop, Rock & Entretenimento na Ilha",
+      "streamUrl": "https://playerservices.streamtheworld.com/api/livestream-redirect/ATL_FLO.mp3",
+      "backupUrls": [
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/ATL_FLOAAC.m3u8",
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/ATL_FLOAAC.aac"
+      ],
+      "radioBrowserUuid": "2776340d-7615-4c03-ab16-59a058c26c94",
+      "codec": "MP3 LIVE"
+    },
+    {
+      "id": "atlantida-blumenau",
+      "name": "Atlântida Blumenau",
+      "shortName": "ATL Blumenau",
+      "network": "Atlântida",
+      "group": "NSC Comunicação",
+      "state": "SC",
+      "frequency": "102.7",
+      "band": "FM",
+      "city": "Blumenau",
+      "region": "Vale do Itajaí",
+      "tagline": "NSC Comunicação — A rádio da nossa vida no Vale",
+      "streamUrl": "https://playerservices.streamtheworld.com/api/livestream-redirect/ATL_BLU.mp3",
+      "backupUrls": [
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/ATL_BLUAAC.m3u8",
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/ATL_BLUAAC.aac"
+      ],
+      "radioBrowserUuid": "a40bf14b-ad2a-4c21-8628-c0ac7c855e55",
+      "codec": "MP3 LIVE"
+    },
+    {
+      "id": "atlantida-joinville",
+      "name": "Atlântida Joinville",
+      "shortName": "ATL Joinville",
+      "network": "Atlântida",
+      "group": "NSC Comunicação",
+      "state": "SC",
+      "frequency": "104.3",
+      "band": "FM",
+      "city": "Joinville",
+      "region": "Norte Catarinense",
+      "tagline": "NSC Comunicação — Música e humor no Norte de SC",
+      "streamUrl": "https://playerservices.streamtheworld.com/api/livestream-redirect/ATL_JOI.mp3",
+      "backupUrls": [
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/ATL_JOIAAC.m3u8",
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/ATL_JOIAAC.aac"
+      ],
+      "radioBrowserUuid": "e9ce38b7-9115-431b-a47a-f13899c72033",
+      "codec": "MP3 LIVE"
+    },
+    {
+      "id": "atlantida-criciuma",
+      "name": "Atlântida Criciúma",
+      "shortName": "ATL Criciúma",
+      "network": "Atlântida",
+      "group": "NSC Comunicação",
+      "state": "SC",
+      "frequency": "97.3",
+      "band": "FM",
+      "city": "Criciúma",
+      "region": "Sul Catarinense",
+      "tagline": "NSC Comunicação — Rede Atlântida no Sul de SC",
+      "streamUrl": "https://playerservices.streamtheworld.com/api/livestream-redirect/ATL_CRI_FM.mp3",
+      "backupUrls": [
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/ATL_CRI_FMAAC.aac"
+      ],
+      "radioBrowserUuid": "468ededb-bcb3-452b-bdaf-03f3ec3e620a",
+      "codec": "MP3 LIVE"
+    },
+    {
+      "id": "atlantida-chapeco",
+      "name": "Atlântida Chapecó",
+      "shortName": "ATL Chapecó",
+      "network": "Atlântida",
+      "group": "NSC Comunicação",
+      "state": "SC",
+      "frequency": "99.3",
+      "band": "FM",
+      "city": "Chapecó",
+      "region": "Oeste Catarinense",
+      "tagline": "NSC Comunicação — Atlântida no Oeste de SC",
+      "streamUrl": "https://playerservices.streamtheworld.com/api/livestream-redirect/ATL_CHA.mp3",
+      "backupUrls": [
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/ATL_CHAAAC.aac"
+      ],
+      "radioBrowserUuid": "",
+      "codec": "MP3 LIVE"
+    },
+    {
+      "id": "cbn-floripa",
+      "name": "CBN Floripa",
+      "shortName": "CBN Floripa",
+      "network": "CBN",
+      "group": "NSC Comunicação",
+      "state": "SC",
+      "frequency": "90.3",
+      "band": "FM",
+      "city": "Florianópolis",
+      "region": "Grande Florianópolis",
+      "tagline": "NSC Comunicação — A rádio que toca notícia em SC",
+      "streamUrl": "https://playerservices.streamtheworld.com/api/livestream-redirect/CBN_FLO.mp3",
+      "backupUrls": [
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/CBN_FLOAAC.m3u8",
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/CBN_FLOAAC.aac"
+      ],
+      "radioBrowserUuid": "68d4f434-4473-4c89-a21e-adcca9c2afdc",
+      "codec": "MP3 LIVE"
+    },
+    {
+      "id": "cbn-joinville",
+      "name": "CBN Joinville",
+      "shortName": "CBN Joinville",
+      "network": "CBN",
+      "group": "NSC Comunicação",
+      "state": "SC",
+      "frequency": "95.3",
+      "band": "FM",
+      "city": "Joinville",
+      "region": "Norte Catarinense",
+      "tagline": "NSC Comunicação — Jornalismo e esporte no Norte de SC",
+      "streamUrl": "https://playerservices.streamtheworld.com/api/livestream-redirect/CBN_JOI.mp3",
+      "backupUrls": [
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/CBN_JOIAAC.m3u8",
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/CBN_JOIAAC.aac"
+      ],
+      "radioBrowserUuid": "",
+      "codec": "MP3 LIVE"
+    },
+    {
+      "id": "itapema-floripa",
+      "name": "Itapema FM Floripa",
+      "shortName": "Itapema FM",
+      "network": "Itapema",
+      "group": "NSC Comunicação",
+      "state": "SC",
+      "frequency": "93.7",
+      "band": "FM",
+      "city": "Florianópolis",
+      "region": "Grande Florianópolis",
+      "tagline": "NSC Comunicação — Adulto Contemporâneo, Jazz & Soul",
+      "streamUrl": "https://playerservices.streamtheworld.com/api/livestream-redirect/ITA_FLO.mp3",
+      "backupUrls": [
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/ITA_FLOAAC.m3u8",
+        "https://playerservices.streamtheworld.com/api/livestream-redirect/ITA_FLOAAC.aac"
+      ],
+      "radioBrowserUuid": "3e91e23a-bde5-43cc-a244-ce4d27cd0c2f",
+      "codec": "MP3 LIVE"
+    }
+  ]
+}

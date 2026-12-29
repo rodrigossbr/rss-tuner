@@ -1,0 +1,143 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/models/neon_theme_preset.dart';
+import '../../core/models/radio_station.dart';
+
+class PresetMemoryBar extends StatelessWidget {
+  const PresetMemoryBar({
+    required this.theme,
+    required this.currentStationId,
+    required this.stationForSlot,
+    required this.onTapSlot,
+    required this.onLongPressSlot,
+    super.key,
+  });
+
+  final NeonThemePreset theme;
+  final String? currentStationId;
+  final RadioStation? Function(int slot) stationForSlot;
+  final ValueChanged<int> onTapSlot;
+  final ValueChanged<int> onLongPressSlot;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: <Widget>[
+            Text(
+              'MEMÓRIAS RÁPIDAS (M1–M6)',
+              style: TextStyle(
+                fontFamily: 'monospace',
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 1.1,
+                color: theme.secondary,
+              ),
+            ),
+            Text(
+              'Segure para salvar a estação atual',
+              style: TextStyle(
+                fontSize: 11,
+                color: Colors.white.withValues(alpha: 0.50),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        GridView.count(
+          crossAxisCount: 3,
+          mainAxisSpacing: 6,
+          crossAxisSpacing: 6,
+          childAspectRatio: 3.35,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          children: List<Widget>.generate(6, (index) {
+            final slot = index + 1;
+            final station = stationForSlot(slot);
+            final isActive = station != null && station.id == currentStationId;
+
+            return Tooltip(
+              message: station != null
+                  ? 'M$slot: ${station.name} (${station.frequency} ${station.band}) — Segure para sobrescrever'
+                  : 'M$slot vazio — Segure para salvar estação atual',
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(12),
+                  onTap: () => onTapSlot(slot),
+                  onLongPress: () => onLongPressSlot(slot),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 180),
+                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: isActive
+                          ? theme.primary.withValues(alpha: 0.22)
+                          : Colors.white.withValues(alpha: 0.04),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: isActive
+                            ? theme.primary
+                            : Colors.white.withValues(alpha: 0.14),
+                        width: isActive ? 1.5 : 1,
+                      ),
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: <Widget>[
+                            Text(
+                              'M$slot',
+                              style: TextStyle(
+                                fontFamily: 'monospace',
+                                fontSize: 10.5,
+                                fontWeight: FontWeight.w800,
+                                color: isActive ? theme.secondary : theme.primary,
+                              ),
+                            ),
+                            const SizedBox(width: 4),
+                            Flexible(
+                              child: Text(
+                                station?.frequency ?? '--.-',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontFamily: 'monospace',
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.white.withValues(alpha: 0.90),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          station?.shortName ?? 'Vazio',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: Colors.white.withValues(alpha: 0.72),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            );
+          }),
+        ),
+      ],
+    );
+  }
+}

@@ -1,0 +1,34 @@
+name: Auto-Update RBS Radio Stream Links
+
+on:
+  schedule:
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-streams:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Validate and auto-heal RBS HLS streams
+        run: dart run tool/update_stations.dart
+      - name: Commit updated stations.json if changed
+        run: |
+          if [ -n "$(git status --porcelain assets/data/stations.json web/stations.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add assets/data/stations.json web/stations.json
+            git commit -m "chore(stations): auto-heal verified RBS stream links"
+            git push
+          else
+            echo "All RBS stream links are healthy and up to date."
+          fi

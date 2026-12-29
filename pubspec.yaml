@@ -1,0 +1,33 @@
+name: rss_tuner
+description: "Digital Neon Radio Streaming Tuner for Grupo RBS stations — Flutter cross-platform (Desktop, Android, Android Auto, iOS, CarPlay & Web) with zero-backend auto-updating streams."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  cupertino_icons: ^1.0.8
+  http: ^1.6.0
+  shared_preferences: ^2.5.4
+  just_audio: ^0.10.5
+  audio_service: ^0.18.18
+  audio_session: ^0.2.2
+  media_kit: ^1.2.6
+  media_kit_libs_windows_video: ^1.0.11
+  media_kit_libs_linux: ^1.2.1
+  web: ^1.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/stations.json
+    - assets/images/logo-icon.png

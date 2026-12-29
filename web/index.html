@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RSS Tuner — Sintonizador Digital Neon para as Rádios do Grupo RBS (Flutter Desktop, Android, Android Auto, iOS, CarPlay & Web).">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="RSS Tuner">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <title>RSS Tuner — Rádio Digital Neon (Grupo RBS)</title>
+  <link rel="manifest" href="manifest.json">
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
+  <script>
+    (function () {
+      var audio = document.createElement('audio');
+      audio.crossOrigin = 'anonymous';
+      audio.preload = 'none';
+      var hls = null;
+      var onState = function () {};
+      var onError = function () {};
+
+      audio.addEventListener('playing', function () { onState('playing'); });
+      audio.addEventListener('waiting', function () { onState('buffering'); });
+      audio.addEventListener('pause', function () { onState('paused'); });
+      audio.addEventListener('ended', function () { onState('idle'); });
+      audio.addEventListener('error', function () { onError('Falha ao reproduzir stream HLS.'); });
+
+      function destroyHls() {
+        if (hls) {
+          hls.destroy();
+          hls = null;
+        }
+      }
+
+      window.RssHlsBridge = {
+        setCallbacks: function (stateCb, errorCb) {
+          onState = stateCb || function () {};
+          onError = errorCb || function () {};
+        },
+        play: function (url, title, subtitle) {
+          destroyHls();
+          audio.pause();
+          onState('buffering');
+
+          if ('mediaSession' in navigator) {
+            try {
+              navigator.mediaSession.metadata = new MediaMetadata({
+                title: title || 'RSS Tuner',
+                artist: subtitle || 'Grupo RBS & NSC',
+                album: 'RSS Tuner — Digital FM'
+              });
+            } catch (_) {}
+          }
+
+          var isHls = /\.m3u8(\?|$)/i.test(url);
+          if (!isHls) {
+            audio.src = url;
+            audio.play().catch(function (err) {
+              onError('Clique em Play para liberar o áudio no navegador: ' + (err && err.message ? err.message : ''));
+            });
+            return;
+          }
+
+          if (window.Hls && window.Hls.isSupported()) {
+            hls = new window.Hls({ enableWorker: true, lowLatencyMode: true });
+            hls.on(window.Hls.Events.ERROR, function (_evt, data) {
+              if (data && data.fatal) {
+                destroyHls();
+                onError('Erro de conexão HLS (' + (data.details || 'network') + ').');
+              }
+            });
+            hls.loadSource(url);
+            hls.attachMedia(audio);
+            hls.on(window.Hls.Events.MANIFEST_PARSED, function () {
+              audio.play().catch(function (err) {
+                onError('Clique em Play para liberar o áudio no navegador: ' + (err && err.message ? err.message : ''));
+              });
+            });
+          } else if (audio.canPlayType('application/vnd.apple.mpegurl')) {
+            audio.src = url;
+            audio.play().catch(function () {
+              onError('Não foi possível iniciar o áudio nativo HLS.');
+            });
+          } else {
+            onError('Navegador sem suporte a streaming HLS.');
+          }
+        },
+        pause: function () {
+          audio.pause();
+        },
+        resume: function () {
+          audio.play().catch(function () {
+            onError('Não foi possível retomar a reprodução.');
+          });
+        },
+        stop: function () {
+          destroyHls();
+          audio.pause();
+          audio.removeAttribute('src');
+          audio.load();
+          onState('idle');
+        },
+        setVolume: function (vol) {
+          audio.volume = Math.max(0, Math.min(1, Number(vol) || 0));
+        }
+      };
+    })();
+  </script>
+</head>
+<body style="background:#070b14;margin:0;">
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
