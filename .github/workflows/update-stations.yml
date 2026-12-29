@@ -1,4 +1,4 @@
-name: Auto-Update RBS Radio Stream Links
+name: Auto-Update Southern Brazil Radio Stream Links
 
 on:
   schedule:
@@ -19,7 +19,7 @@ jobs:
           cache: true
       - name: Install dependencies
         run: flutter pub get
-      - name: Validate and auto-heal RBS HLS streams
+      - name: Validate and auto-heal Southern Brazil streams
         run: dart run tool/update_stations.dart
       - name: Commit updated stations.json if changed
         run: |
@@ -27,8 +27,8 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
             git add assets/data/stations.json web/stations.json
-            git commit -m "chore(stations): auto-heal verified RBS stream links"
+            git commit -m "chore(stations): auto-heal verified Southern Brazil stream links"
             git push
           else
-            echo "All RBS stream links are healthy and up to date."
+            echo "All Southern Brazil stream links are healthy and up to date."
           fi

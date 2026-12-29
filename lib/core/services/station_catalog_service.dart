@@ -67,6 +67,15 @@ class StationCatalogService {
         return null;
       }
 
+      // Never downgrade a newer bundled catalog with an older remote feed.
+      final bundled = await _loadBundledCatalog();
+      final remoteIsNewerOrEqual = catalog.schemaVersion > bundled.schemaVersion ||
+          (catalog.schemaVersion == bundled.schemaVersion &&
+              catalog.updatedAt.compareTo(bundled.updatedAt) >= 0);
+      if (!remoteIsNewerOrEqual) {
+        return null;
+      }
+
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_cacheKey, jsonEncode(catalog.toJson()));
       return catalog;

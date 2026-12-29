@@ -51,7 +51,7 @@ class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate {
   private func renderRootTemplate() {
     let items: [CPListItem] = stations.map { entry in
       let id = entry["id"] as? String ?? ""
-      let title = entry["title"] as? String ?? "Rádio RBS"
+      let title = entry["title"] as? String ?? "Rádio FM"
       let subtitle = entry["subtitle"] as? String ?? ""
       let item = CPListItem(text: title, detailText: subtitle)
       item.handler = { [weak self] _, completion in
@@ -62,7 +62,7 @@ class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate {
       return item
     }
 
-    let section = CPListSection(items: items, header: "Rádios Grupo RBS", sectionIndexTitle: nil)
+    let section = CPListSection(items: items, header: "Região Sul (RS • SC • PR)", sectionIndexTitle: nil)
     let listTemplate = CPListTemplate(title: "RSS Tuner", sections: [section])
     interfaceController?.setRootTemplate(listTemplate, animated: true, completion: nil)
   }

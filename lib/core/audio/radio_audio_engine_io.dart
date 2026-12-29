@@ -22,6 +22,9 @@ class TunerAudioHandler extends BaseAudioHandler {
 
   static const String rootId = AudioService.browsableRootId;
   static const String favoritesFolderId = 'folder_favorites';
+  static const String rsFolderId = 'folder_rs';
+  static const String scFolderId = 'folder_sc';
+  static const String prFolderId = 'folder_pr';
   static const String allStationsFolderId = 'folder_all';
 
   final AudioPlayer player;
@@ -46,7 +49,7 @@ class TunerAudioHandler extends BaseAudioHandler {
         title: station.name,
         artist: station.tagline.isNotEmpty
             ? station.tagline
-            : 'Grupo RBS • ${station.network}',
+            : '${station.group} • ${station.city}/${station.state}',
         playable: true,
         extras: <String, dynamic>{
           'frequency': station.frequency,
@@ -69,16 +72,35 @@ class TunerAudioHandler extends BaseAudioHandler {
           playable: false,
         ),
         MediaItem(
+          id: rsFolderId,
+          title: 'Rio Grande do Sul (RS)',
+          playable: false,
+        ),
+        MediaItem(
+          id: scFolderId,
+          title: 'Santa Catarina (SC)',
+          playable: false,
+        ),
+        MediaItem(
+          id: prFolderId,
+          title: 'Paraná (PR)',
+          playable: false,
+        ),
+        MediaItem(
           id: allStationsFolderId,
-          title: 'Todas as Rádios RBS',
+          title: 'Todas as Rádios (Sul)',
           playable: false,
         ),
       ];
     }
 
-    final list = parentMediaId == favoritesFolderId
-        ? _stations.where((s) => _favoriteIds.contains(s.id)).toList()
-        : _stations;
+    final list = switch (parentMediaId) {
+      favoritesFolderId => _stations.where((s) => _favoriteIds.contains(s.id)).toList(),
+      rsFolderId => _stations.where((s) => s.state == 'RS').toList(),
+      scFolderId => _stations.where((s) => s.state == 'SC').toList(),
+      prFolderId => _stations.where((s) => s.state == 'PR').toList(),
+      _ => _stations,
+    };
 
     return list
         .map(

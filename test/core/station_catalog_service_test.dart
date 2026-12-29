@@ -19,7 +19,7 @@ void main() {
       if (request.url.toString().endsWith('/stations.json')) {
         return http.Response(
           jsonEncode(<String, dynamic>{
-            'schemaVersion': 2,
+            'schemaVersion': 3,
             'updatedAt': '2026-12-30T10:00:00Z',
             'source': 'Remote Sync',
             'stations': <Map<String, dynamic>>[

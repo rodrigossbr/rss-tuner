@@ -66,11 +66,13 @@ Future<void> main() async {
         final resolved = await _queryRadioBrowser(client, uuid);
         if (resolved != null && await _isStreamHealthy(client, resolved)) {
           print('[HEALED via RadioBrowser] [$state] $id -> $resolved');
-          station['streamUrl'] = resolved;
-          if (!backups.contains(primary)) {
-            station['backupUrls'] = <String>[...backups, primary];
+          if (resolved != primary) {
+            station['streamUrl'] = resolved;
+            if (!backups.contains(primary)) {
+              station['backupUrls'] = <String>[...backups, primary];
+            }
+            changed = true;
           }
-          changed = true;
           healthyCount++;
         } else {
           print('[FAIL] [$state] Could not auto-heal $id');

@@ -12,6 +12,7 @@ class RadioStation {
     required this.streamUrl,
     this.state = 'RS',
     this.group = 'Grupo RBS',
+    this.genre = 'Pop/Rock',
     this.backupUrls = const <String>[],
     this.radioBrowserUuid = '',
     this.codec = 'AAC HLS',
@@ -24,6 +25,7 @@ class RadioStation {
   final String network;
   final String state;
   final String group;
+  final String genre;
   final String frequency;
   final String band;
   final String city;
@@ -54,6 +56,7 @@ class RadioStation {
       network: network,
       state: state,
       group: group,
+      genre: genre,
       frequency: frequency,
       band: band,
       city: city,
@@ -80,6 +83,7 @@ class RadioStation {
       network: (json['network'] as String? ?? 'RBS').trim(),
       state: (json['state'] as String? ?? 'RS').trim().toUpperCase(),
       group: (json['group'] as String? ?? 'Grupo RBS').trim(),
+      genre: (json['genre'] as String? ?? 'Pop/Rock').trim(),
       frequency: (json['frequency'] as String? ?? '93.7').trim(),
       band: (json['band'] as String? ?? 'FM').trim(),
       city: (json['city'] as String? ?? 'Porto Alegre').trim(),
@@ -100,6 +104,7 @@ class RadioStation {
         'network': network,
         'state': state,
         'group': group,
+        'genre': genre,
         'frequency': frequency,
         'band': band,
         'city': city,

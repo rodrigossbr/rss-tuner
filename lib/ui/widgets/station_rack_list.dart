@@ -8,13 +8,12 @@ class StationRackList extends StatefulWidget {
     required this.theme,
     required this.selectedState,
     required this.onSelectState,
-    required this.filters,
-    required this.selectedFilter,
+    required this.favoritesOnly,
+    required this.onToggleFavoritesOnly,
     required this.stations,
     required this.currentStationId,
     required this.isPlaying,
     required this.isFavorite,
-    required this.onSelectFilter,
     required this.onSelectStation,
     required this.onToggleFavorite,
     this.scrollable = true,
@@ -24,13 +23,12 @@ class StationRackList extends StatefulWidget {
   final NeonThemePreset theme;
   final String selectedState;
   final ValueChanged<String> onSelectState;
-  final List<String> filters;
-  final String selectedFilter;
+  final bool favoritesOnly;
+  final VoidCallback onToggleFavoritesOnly;
   final List<RadioStation> stations;
   final String? currentStationId;
   final bool isPlaying;
   final bool Function(String stationId) isFavorite;
-  final ValueChanged<String> onSelectFilter;
   final ValueChanged<RadioStation> onSelectStation;
   final ValueChanged<String> onToggleFavorite;
   final bool scrollable;
@@ -255,39 +253,51 @@ class _StationRackListState extends State<StationRackList> {
                 ),
               ),
               const SizedBox(width: 8),
-              _StateSelectorPills(
-                theme: theme,
-                selectedState: widget.selectedState,
-                onSelectState: widget.onSelectState,
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Tooltip(
+                    message: widget.favoritesOnly
+                        ? 'Mostrando apenas favoritas (clique para ver todas)'
+                        : 'Mostrar apenas favoritas',
+                    child: InkWell(
+                      key: const Key('favorites_only_toggle'),
+                      borderRadius: BorderRadius.circular(9),
+                      onTap: widget.onToggleFavoritesOnly,
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 160),
+                        width: 26,
+                        height: 26,
+                        decoration: BoxDecoration(
+                          color: widget.favoritesOnly
+                              ? theme.secondary.withValues(alpha: 0.26)
+                              : Colors.white.withValues(alpha: 0.05),
+                          borderRadius: BorderRadius.circular(9),
+                          border: Border.all(
+                            color: widget.favoritesOnly
+                                ? theme.secondary
+                                : Colors.white.withValues(alpha: 0.14),
+                          ),
+                        ),
+                        child: Icon(
+                          widget.favoritesOnly
+                              ? Icons.favorite_rounded
+                              : Icons.favorite_border_rounded,
+                          size: 14,
+                          color: widget.favoritesOnly ? theme.secondary : Colors.white70,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  _StateSelectorPills(
+                    theme: theme,
+                    selectedState: widget.selectedState,
+                    onSelectState: widget.onSelectState,
+                  ),
+                ],
               ),
             ],
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: widget.filters.map((filter) {
-              final selected = filter == widget.selectedFilter;
-              return ChoiceChip(
-                label: Text(filter),
-                selected: selected,
-                showCheckmark: false,
-                visualDensity: VisualDensity.compact,
-                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 0),
-                selectedColor: theme.primary.withValues(alpha: 0.24),
-                backgroundColor: Colors.white.withValues(alpha: 0.05),
-                side: BorderSide(
-                  color: selected ? theme.primary : Colors.white.withValues(alpha: 0.12),
-                ),
-                labelStyle: TextStyle(
-                  fontSize: 11,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                  color: selected ? Colors.white : Colors.white70,
-                ),
-                onSelected: (_) => widget.onSelectFilter(filter),
-              );
-            }).toList(),
           ),
           const SizedBox(height: 10),
           if (widget.scrollable)
@@ -314,9 +324,10 @@ class _StateSelectorPills extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const items = <(String, String)>[
-      ('ALL', 'RS+SC'),
-      ('RS', 'RS • RBS'),
-      ('SC', 'SC • NSC'),
+      ('ALL', 'Sul'),
+      ('RS', 'RS'),
+      ('SC', 'SC'),
+      ('PR', 'PR'),
     ];
 
     return Container(

@@ -1,49 +1,45 @@
 <div align="center">
+  <img src="./docs/logo-with-name.png" alt="RSS Tuner" width="240" />
+  <h1>RSS Tuner</h1>
+  <p><strong>Rádio Digital Neon Multiplataforma para a Região Sul (RS, SC e PR) — 40 Emissoras Verificadas ao Vivo, Temas Neon Personalizáveis, Android Auto, Apple CarPlay e Atualização Automática Zero-Backend</strong></p>
 
-<img src="./docs/logo-with-name.png" alt="RSS Tuner" width="240" />
+  <p><a href="./README.md">Read in English</a></p>
 
-**Rádio Digital Neon Multiplataforma com Atualização Automática de Streams (Zero-Backend)**
-
-[![Demo ao Vivo](https://img.shields.io/badge/Demo_ao_Vivo-GitHub_Pages-0EA5E9?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-tuner/)
-[![CI](https://img.shields.io/github/actions/workflow/status/rodrigossbr/rss-tuner/ci.yml?branch=master&style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/rodrigossbr/rss-tuner/actions/workflows/ci.yml)
-[![Auto-Sync](https://img.shields.io/github/actions/workflow/status/rodrigossbr/rss-tuner/update-stations.yml?branch=master&style=flat-square&logo=githubactions&logoColor=white&label=Auto-Sync%20Links)](https://github.com/rodrigossbr/rss-tuner/actions/workflows/update-stations.yml)
-[![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
-[![Dart](https://img.shields.io/badge/Dart-3.14-0175C2?style=flat-square&logo=dart&logoColor=white)](https://dart.dev)
-[![Licença: MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-10B981?style=flat-square)](./LICENSE)
-
-[🇺🇸 English](./README.md) • [🇧🇷 Português](./README.pt-br.md)
-
+  [![Versão](https://img.shields.io/badge/Vers%C3%A3o-1.0.0-brightgreen?style=flat-square)](./CHANGELOG.md)
+  [![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-tuner/)
+  [![CI](https://img.shields.io/github/actions/workflow/status/rodrigossbr/rss-tuner/ci.yml?branch=master&style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/rodrigossbr/rss-tuner/actions/workflows/ci.yml)
+  [![Auto-Sync](https://img.shields.io/github/actions/workflow/status/rodrigossbr/rss-tuner/update-stations.yml?branch=master&style=flat-square&logo=githubactions&logoColor=white&label=Auto-Sync%20Links)](https://github.com/rodrigossbr/rss-tuner/actions/workflows/update-stations.yml)
+  [![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev/)
+  [![Dart](https://img.shields.io/badge/Dart-3.14-0175C2?style=flat-square&logo=dart&logoColor=white)](https://dart.dev/)
+  [![Licença](https://img.shields.io/badge/Licen%C3%A7a-MIT-yellow.svg?style=flat-square)](./LICENSE)
 </div>
 
 ---
 
-## ✨ Visão Geral
-
-O **RSS Tuner** é um aplicativo open-source de rádio digital por streaming desenvolvido em **Flutter**, inspirado em **aparelhos automotivos e receivers Hi-Fi digitais** com **cores Neon personalizáveis**, **seletor de estado (RS / SC)** e uma arquitetura **100% Zero-Backend com atualização automática dos links** — pré-configurado com todas as **20 emissoras ao vivo** do **Grupo RBS (RS)** e da **NSC Comunicação (SC)**.
-
-A partir de uma única base de código Flutter, roda em **Desktop (Windows, macOS, Linux), Android, Android Auto, iOS, Apple CarPlay e Web (GitHub Pages)** — sem nenhum servidor para manter e com custo zero de hospedagem.
+> [!IMPORTANT]
+> **Sobre este projeto:** O **RSS Tuner** é um aplicativo open-source de rádio digital por streaming desenvolvido em **Flutter**, inspirado em **aparelhos automotivos e receivers Hi-Fi digitais** com **cores Neon personalizáveis**, **seletor de estados da Região Sul (`Sul` / `RS` / `SC` / `PR`)** e uma arquitetura **100% Zero-Backend com atualização automática dos links** — pré-configurado com **40 emissoras líderes ao vivo** do **Rio Grande do Sul, Santa Catarina e Paraná** (100% HTTPS + CORS + bytes reais verificados).
 
 > [!NOTE]
-> **Aviso de Marcas:** **RSS Tuner** é um player open-source independente. Os nomes, frequências e transmissões das emissoras pertencem ao **Grupo RBS** e suas respectivas rádios; o aplicativo apenas sintoniza os streams públicos oficiais em HLS.
+> **Aviso de Marcas:** **RSS Tuner** é um player open-source independente. Os nomes, frequências e transmissões das emissoras pertencem ao **Grupo RBS**, **NSC Comunicação**, **GRPCOM** e às respectivas rádios; o aplicativo apenas sintoniza os streams públicos oficiais.
 
 ---
 
 ## 🚀 Principais Recursos
 
 - **Interface de Rádio Digital Neon:**
-  - Display LCD brilhante com frequência em destaque, indicadores estilo RDS (`STEREO`, `HLS LIVE`, `AUTO-SYNC`), sinal ao vivo e analisador **Neon Spectrum / VU Meter** animado com 12 barras.
+  - Display LCD brilhante com frequência em destaque, indicadores estilo RDS (`ON AIR • LIVE`, `STEREO`, codec), sinal ao vivo e analisador **Neon Spectrum / VU Meter** animado com 12 barras.
   - **Régua de sintonia FM interativa (88–108 MHz)** com agulha luminosa animada.
-  - **6 Presets de Cores Neon:** `RSS Cyber` (padrão Cobalt/Cyan/Emerald), `Synthwave`, `Amber Stereo`, `Laser Blue`, `Matrix Green` e `Crimson Drive`.
+  - **6 Presets de Cores Neon** (botões LED compactos): `RSS Cyber`, `Synthwave`, `Amber Car`, `Laser Blue`, `Phosphor` e `Crimson GT`.
   - **Memórias Automotivas (`M1`–`M6`):** toque rápido para sintonizar, toque longo (segurar) para gravar a emissora atual no slot.
-  - Layout responsivo que se adapta entre modo Cockpit (Desktop/Web) e compacto (Mobile), com filtros por rede e favoritos persistidos localmente.
+  - **Painel superior sem scroll** tanto no Desktop/Web (`980×620` simétrico) quanto no Mobile (faixa compacta de 6 botões `M1`–`M6`), com rolagem isolada exclusivamente na lista de estações + **toggle de Favoritas (`❤️`)** e **seletor de estado (`Sul` | `RS` | `SC` | `PR`)**.
 - **Links Auto-Atualizáveis (Zero-Backend):**
-  - Workflow diário no GitHub Actions (`07:00 UTC`) executa `tool/update_stations.dart`, testa cada manifesto HLS `.m3u8`, recupera automaticamente links quebrados via **Radio Browser API** e republica o `stations.json` no GitHub Pages.
-  - Resiliência em tempo real: **Catálogo embarcado → Cache local → Feed ao vivo no GitHub Pages → Fallback `byuuid` na Radio Browser API** caso um stream caia.
+  - Workflow diário no GitHub Actions (`07:00 UTC`) executa `tool/update_stations.dart`, realiza validação profunda em 3 níveis (HLS master → `chunklist` → bytes reais do segmento `.ts`, além de bytes reais em streams MP3/AAC), recupera automaticamente links quebrados via 3 espelhos redundantes da **Radio Browser API** e republica o `stations.json` no GitHub Pages.
+  - Resiliência em tempo real: **Catálogo embarcado → Cache local → Feed ao vivo no GitHub Pages (com trava contra downgrade) → Failover assíncrono de backups → Auto-cura `byuuid` na Radio Browser API**.
 - **Áudio Multiplataforma & Automotivo:**
-  - **Desktop (Windows / Linux / macOS):** `media_kit` (`libmpv` completo com decodificação nativa HLS + MPEG-TS + AAC no Windows/Linux) e `just_audio` (AVPlayer no macOS).
+  - **Desktop (Windows / Linux / macOS):** `media_kit` (`libmpv` completo com decodificação nativa HLS + MPEG-TS + AAC + MP3 no Windows/Linux) e `just_audio` (AVPlayer no macOS).
   - **Android & Android Auto:** `audio_service` (`BaseAudioHandler` com árvore de navegação `getChildren`, `playFromMediaId` e comandos de volante `skipToNext`/`skipToPrevious`) + `automotive_app_desc.xml`.
   - **iOS & Apple CarPlay:** `CarPlaySceneDelegate.swift` nativo (`CPListTemplate` + `CPNowPlayingTemplate`) conectado ao Flutter via `MethodChannel` + áudio em background (`UIBackgroundModes: [audio]`).
-  - **Web (GitHub Pages):** Reprodução HLS ao vivo direto no navegador via ponte JS-Interop com `hls.js` (`window.RssHlsBridge`) + metadados na MediaSession API.
+  - **Web (GitHub Pages):** Reprodução ao vivo direto no navegador via `hls.js` (HLS `.m3u8`) e `<audio>` HTML5 nativo (MP3/AAC) pela ponte `window.RssHlsBridge` + controles de mídia via MediaSession API.
 
 ---
 
@@ -51,51 +47,35 @@ A partir de uma única base de código Flutter, roda em **Desktop (Windows, macO
 
 ```mermaid
 flowchart LR
-    CRON["GitHub Actions Cron\n(Diário 07:00 UTC)\ntool/update_stations.dart"] -->|"Valida HLS .m3u8\n(HTTP 200 + #EXTM3U)"| CDN["CDNs HLS Oficiais RBS\n(rbsdirect / azioncdn)"]
-    CRON -->|"Auto-cura links mortos"| RB["Radio Browser API\n(de1.api.radio-browser.info)"]
+    CRON["GitHub Actions Cron\n(Diário 07:00 UTC)\ntool/update_stations.dart"] -->|"Validação profunda de bytes\n(HLS chunklist + MP3/AAC)"| CDN["CDNs Oficiais RS / SC / PR\n(rbsdirect / streamtheworld / azioncdn)"]
+    CRON -->|"Auto-cura links mortos"| RB["Radio Browser API\n(espelhos de1 / at1 / fi1)"]
     CRON -->|"Commit automático & publica"| GHP["GitHub Pages\nstations.json"]
 
     GHP -->|"Sync em background\n(sem backend)"| APP["App RSS Tuner\n(Base Única Flutter)"]
     LOCAL["JSON Embarcado +\nCache SharedPreferences"] --> APP
     RB -.->|"Fallback em runtime\n(byuuid)"| APP
 
-    APP --> WEB["Web\n(hls.js + MediaSession)"]
-    APP --> DESK["Desktop\n(Windows / macOS / Linux\njust_audio_media_kit)"]
+    APP --> WEB["Web\n(hls.js + HTML5 Audio + MediaSession)"]
+    APP --> DESK["Desktop\n(Windows / Linux media_kit\nmacOS just_audio)"]
     APP --> AND["Android + Android Auto\n(audio_service MediaBrowser)"]
     APP --> IOS["iOS + Apple CarPlay\n(CarPlaySceneDelegate Swift)"]
 ```
 
 ---
 
-## 📻 Catálogo Completo (20 Emissoras ao Vivo — RS & SC)
+## 📻 Catálogo Região Sul (40 Emissoras Verificadas — RS, SC & PR)
 
-### Rio Grande do Sul — Grupo RBS (12 Emissoras)
-| Rede | Emissora | Cidade / Região | Frequência | Formato |
-| :--- | :--- | :--- | :--- | :--- |
-| **Gaúcha** | Rádio Gaúcha Porto Alegre | Porto Alegre | `93.7 FM` | HLS |
-| **Gaúcha** | Rádio Gaúcha Serra | Caxias do Sul | `102.7 FM` | HLS |
-| **Gaúcha** | Rádio Gaúcha Zona Sul | Rio Grande / Pelotas | `102.1 FM` | HLS |
-| **Gaúcha** | Rádio Gaúcha Santa Maria | Santa Maria | `105.7 FM` | HLS |
-| **Atlântida** | Atlântida FM POA | Porto Alegre | `94.3 FM` | HLS |
-| **Atlântida** | Atlântida Serra | Caxias do Sul | `105.7 FM` | HLS |
-| **Atlântida** | Atlântida Zona Sul | Pelotas / Rio Grande | `95.3 FM` | HLS |
-| **Atlântida** | Atlântida Santa Maria | Santa Maria | `94.3 FM` | HLS |
-| **Atlântida** | Atlântida Passo Fundo | Passo Fundo | `97.1 FM` | HLS |
-| **Atlântida** | Atlântida Santa Cruz | Santa Cruz do Sul | `93.3 FM` | HLS |
-| **92 FM** | Rádio 92 FM | Porto Alegre | `92.1 FM` | HLS |
-| **102.3 FM** | 102.3 FM | Porto Alegre | `102.3 FM` | HLS |
+### Rio Grande do Sul — `RS` (15 Emissoras: Grupo RBS, Guaíba, BandNews, Antena 1)
+- **Grupo RBS (12):** Rádio Gaúcha (POA 93.7, Serra 102.7, Zona Sul 102.1, Santa Maria 105.7), Atlântida FM (POA 94.3, Serra 105.7, Zona Sul 95.3, Santa Maria 94.3, Passo Fundo 97.1, Santa Cruz 93.3), Rádio 92 FM (92.1) e 102.3 FM.
+- **Outras líderes do RS (3):** Rádio Guaíba (101.3 FM), BandNews FM POA (99.3 FM) e Antena 1 POA (89.3 FM).
 
-### Santa Catarina — NSC Comunicação (8 Emissoras)
-| Rede | Emissora | Cidade / Região | Frequência | Formato |
-| :--- | :--- | :--- | :--- | :--- |
-| **Atlântida** | Atlântida Florianópolis | Florianópolis | `100.9 FM` | MP3 / HLS |
-| **Atlântida** | Atlântida Blumenau | Blumenau | `102.7 FM` | MP3 / HLS |
-| **Atlântida** | Atlântida Joinville | Joinville | `104.3 FM` | MP3 / HLS |
-| **Atlântida** | Atlântida Criciúma | Criciúma | `97.3 FM` | MP3 / AAC |
-| **Atlântida** | Atlântida Chapecó | Chapecó | `99.3 FM` | MP3 / AAC |
-| **CBN** | CBN Floripa | Florianópolis | `90.3 FM` | MP3 / HLS |
-| **CBN** | CBN Joinville | Joinville | `95.3 FM` | MP3 / HLS |
-| **Itapema** | Itapema FM Floripa | Florianópolis | `93.7 FM` | MP3 / HLS |
+### Santa Catarina — `SC` (13 Emissoras: NSC Comunicação, Jovem Pan, Alpha, Magia, Massa)
+- **NSC Comunicação (8):** Atlântida SC (Florianópolis 100.9, Blumenau 102.7, Joinville 104.3, Criciúma 97.3, Chapecó 99.3), CBN Floripa (90.3), CBN Joinville (95.3) e Itapema FM Floripa (93.7).
+- **Outras líderes de SC (5):** Jovem Pan Floripa (101.7), Alpha FM Floripa (91.3), Rádio Magia FM (107.3), Jovem Pan Blumenau (88.7) e Massa FM Blumenau (103.5).
+
+### Paraná — `PR` (12 Emissoras: GRPCOM, CBN, 89 Rock, Ouro Verde, Massa, Rede T, Paiquerê)
+- **GRPCOM (3):** 98 FM Curitiba (98.9), Mundo Livre FM Curitiba (93.9) e Mundo Livre FM Maringá (102.5).
+- **Outras líderes do PR (9):** CBN Curitiba (95.1), Ouro Verde FM Easy (105.5), 89 A Rádio Rock Curitiba (89.3), Massa FM Curitiba (97.7), Rede T FM Paraná (107.9), Jovem Pan Maringá (101.3), Rádio Paiquerê Londrina (91.7), Massa FM Ponta Grossa (101.1) e Rádio Cidade Foz (100.1).
 
 ---
 
@@ -119,7 +99,7 @@ flutter test --coverage
 # Executar no Desktop (Windows / macOS / Linux)
 flutter run -d windows
 
-# Executar na Web (com reprodução HLS ao vivo via hls.js)
+# Executar na Web (com reprodução ao vivo HLS e MP3/AAC)
 flutter run -d chrome
 
 # Executar no Android / iOS
@@ -145,8 +125,15 @@ flutter build web --release --base-href /rss-tuner/
 - Já integrado com `ios/Runner/CarPlaySceneDelegate.swift` (`CPListTemplate` + `CPNowPlayingTemplate`), `ios/Runner/Info.plist` (`UIBackgroundModes: [audio]` + `CPTemplateApplicationSceneSessionRoleApplication`) e `lib/core/audio/carplay_bridge_service.dart`.
 - **Requisito oficial da Apple:** Para publicar ou instalar em iPhone físico com CarPlay, é necessário solicitar a permissão `com.apple.developer.carplay-audio` no portal Apple Developer e ativá-la no arquivo `Runner.entitlements` pelo Xcode antes do archive.
 
----
-
-## 📄 Licença
-
-Licenciado sob a [Licença MIT](./LICENSE) — Copyright © 2026 **Rodrigo S. Santos**.
+<div align="center">
+  <hr>
+  <p>Desenvolvido com 💻 e ☕ por <strong>Rodrigo S. Santos</strong></p>
+  <img src="https://img.shields.io/badge/Local-Imbé%2C%20RS-blue?style=flat-square&logo=googlemaps&logoColor=white" alt="Local">
+  <a href="mailto:rodrigoss.br%40gmail.com" target="_blank">
+    <img src="https://img.shields.io/badge/Email-rodrigoss.br%40gmail.com-green?style=flat-square&logo=gmail&logoColor=white" alt="Email">
+  </a>
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/badge/Licen%C3%A7a-MIT-yellow?style=flat-square&logo=opensourceinitiative&logoColor=white" alt="Licença: MIT">
+  </a>
+  <p>© 2026 Todos os direitos reservados.</p>
+</div>

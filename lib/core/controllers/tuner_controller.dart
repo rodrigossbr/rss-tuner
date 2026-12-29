@@ -32,11 +32,12 @@ class TunerController extends ChangeNotifier {
   NeonThemePreset _theme = NeonThemePreset.presets.first;
   TunerSnapshot _snapshot = const TunerSnapshot();
   String _selectedState = 'ALL';
-  String _selectedFilter = 'Todas';
+  bool _favoritesOnly = false;
   String _catalogUpdatedAt = '';
   String _catalogSource = 'Catálogo Local';
   bool _syncingCatalog = false;
   bool _ready = false;
+  bool _disposed = false;
 
   StreamSubscription<PlaybackStatus>? _statusSub;
   StreamSubscription<String?>? _errorSub;
@@ -51,39 +52,24 @@ class TunerController extends ChangeNotifier {
   NeonThemePreset get theme => _theme;
   TunerSnapshot get snapshot => _snapshot;
   String get selectedState => _selectedState;
-  String get selectedFilter => _selectedFilter;
+  bool get favoritesOnly => _favoritesOnly;
   String get catalogUpdatedAt => _catalogUpdatedAt;
   String get catalogSource => _catalogSource;
   bool get syncingCatalog => _syncingCatalog;
   bool get ready => _ready;
 
-  List<String> get availableStates => const <String>['ALL', 'RS', 'SC'];
-
-  List<String> get availableFilters => switch (_selectedState) {
-        'RS' => const <String>['Todas', 'Favoritas', 'Gaúcha', 'Atlântida', '92 & 102.3'],
-        'SC' => const <String>['Todas', 'Favoritas', 'Atlântida', 'CBN', 'Itapema'],
-        _ => const <String>['Todas', 'Favoritas', 'Gaúcha', 'Atlântida', 'CBN', 'Musicais'],
-      };
+  List<String> get availableStates => const <String>['ALL', 'RS', 'SC', 'PR'];
 
   List<RadioStation> get filteredStations {
-    final byState = _selectedState == 'ALL'
+    Iterable<RadioStation> result = _selectedState == 'ALL'
         ? _stations
-        : _stations.where((s) => s.state == _selectedState).toList();
+        : _stations.where((s) => s.state == _selectedState);
 
-    return switch (_selectedFilter) {
-      'Favoritas' => byState.where((s) => _favoriteIds.contains(s.id)).toList(),
-      'Gaúcha' => byState.where((s) => s.network == 'Gaúcha').toList(),
-      'Atlântida' => byState.where((s) => s.network == 'Atlântida').toList(),
-      'CBN' => byState.where((s) => s.network == 'CBN').toList(),
-      'Itapema' => byState.where((s) => s.network == 'Itapema').toList(),
-      '92 & 102.3' => byState
-          .where((s) => s.network == '92 FM' || s.network == '102.3 FM')
-          .toList(),
-      'Musicais' => byState
-          .where((s) => s.network == '92 FM' || s.network == '102.3 FM' || s.network == 'Itapema')
-          .toList(),
-      _ => byState,
-    };
+    if (_favoritesOnly) {
+      result = result.where((s) => _favoriteIds.contains(s.id));
+    }
+
+    return result.toList();
   }
 
   Future<void> initialize() async {
@@ -178,17 +164,11 @@ class TunerController extends ChangeNotifier {
       return;
     }
     _selectedState = state;
-    if (!availableFilters.contains(_selectedFilter)) {
-      _selectedFilter = 'Todas';
-    }
     notifyListeners();
   }
 
-  void setFilter(String filter) {
-    if (_selectedFilter == filter) {
-      return;
-    }
-    _selectedFilter = filter;
+  void toggleFavoritesOnly() {
+    _favoritesOnly = !_favoritesOnly;
     notifyListeners();
   }
 
@@ -442,7 +422,16 @@ class TunerController extends ChangeNotifier {
   }
 
   @override
+  void notifyListeners() {
+    if (_disposed) {
+      return;
+    }
+    super.notifyListeners();
+  }
+
+  @override
   void dispose() {
+    _disposed = true;
     unawaited(_statusSub?.cancel());
     unawaited(_errorSub?.cancel());
     unawaited(_audioEngine.dispose());

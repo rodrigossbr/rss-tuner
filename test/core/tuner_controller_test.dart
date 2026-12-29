@@ -89,18 +89,22 @@ void main() {
 
     await controller.initialize();
     expect(controller.ready, isTrue);
-    expect(controller.stations.length, 20);
+    expect(controller.stations.length, 40);
     expect(controller.snapshot.currentStation?.id, 'gaucha-poa');
 
-    // State selector filtering: RS (12 RBS) vs SC (8 NSC)
+    // State selector filtering: RS (15) vs SC (13) vs PR (12)
     controller.setStateFilter('RS');
-    expect(controller.filteredStations.length, 12);
+    expect(controller.filteredStations.length, 15);
     controller.setStateFilter('SC');
-    expect(controller.filteredStations.length, 8);
+    expect(controller.filteredStations.length, 13);
     expect(controller.filteredStations.any((s) => s.id == 'atlantida-floripa'), isTrue);
     expect(controller.filteredStations.any((s) => s.id == 'cbn-floripa'), isTrue);
+    controller.setStateFilter('PR');
+    expect(controller.filteredStations.length, 12);
+    expect(controller.filteredStations.any((s) => s.id == '98fm-curitiba'), isTrue);
+    expect(controller.filteredStations.any((s) => s.id == 'mundo-livre-curitiba'), isTrue);
     controller.setStateFilter('ALL');
-    expect(controller.filteredStations.length, 20);
+    expect(controller.filteredStations.length, 40);
 
     // Fail primary URL of Gaúcha POA -> automatically fails over to Azion backup URL
     final gaucha = controller.snapshot.currentStation!;
@@ -144,11 +148,12 @@ void main() {
     await controller.toggleFavorite('92-fm');
     expect(controller.isFavorite('92-fm'), isTrue);
 
-    controller.setFilter('Gaúcha');
-    expect(controller.filteredStations.every((s) => s.network == 'Gaúcha'), isTrue);
-
-    controller.setFilter('Favoritas');
+    controller.toggleFavoritesOnly();
+    expect(controller.favoritesOnly, isTrue);
     expect(controller.filteredStations.any((s) => s.id == '92-fm'), isTrue);
+    expect(controller.filteredStations.every((s) => controller.isFavorite(s.id)), isTrue);
+    controller.toggleFavoritesOnly();
+    expect(controller.favoritesOnly, isFalse);
 
     controller.dispose();
   });

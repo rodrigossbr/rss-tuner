@@ -25,7 +25,8 @@ void main() {
       catalogService: StationCatalogService(httpClient: offlineClient),
       audioEngine: fakeEngine,
     );
-    await controller.initialize();
+    addTearDown(controller.dispose);
+    await tester.runAsync(controller.initialize);
 
     await tester.pumpWidget(RssTunerApp(controller: controller));
     await tester.pump();
@@ -33,32 +34,69 @@ void main() {
     expect(find.text('RSS Tuner'), findsOneWidget);
     expect(find.text('93.7'), findsWidgets);
     expect(find.text('MEMÓRIAS RÁPIDAS (M1–M6)'), findsOneWidget);
+    // Exactly 1 Scrollable in the entire screen: only the stations list!
+    expect(find.byType(Scrollable), findsOneWidget);
 
     // Switch Neon color theme to Synthwave (icon-only neon swatch)
     await tester.tap(find.byKey(const Key('neon_theme_synthwave')));
     await tester.pump();
     expect(controller.theme.id, 'synthwave');
 
-    // Switch state filter to SC (NSC Comunicação) and check Atlântida Florianópolis
+    // Switch state filter to PR (Paraná) and verify 98 FM Curitiba
+    await tester.tap(find.byKey(const Key('state_filter_PR')));
+    await tester.pump();
+    expect(controller.selectedState, 'PR');
+    expect(find.text('98 FM Curitiba'), findsOneWidget);
+
+    // Switch state filter to SC (Santa Catarina) and check Atlântida Florianópolis
     await tester.tap(find.byKey(const Key('state_filter_SC')));
     await tester.pump();
     expect(controller.selectedState, 'SC');
     expect(find.text('Atlântida Florianópolis'), findsOneWidget);
 
-    // Switch back to RS and filter by Atlântida
+    // Switch back to RS and verify Favorites-only toggle
     await tester.tap(find.byKey(const Key('state_filter_RS')));
     await tester.pump();
-    await tester.tap(find.text('Atlântida'));
-    await tester.pump();
-    expect(controller.selectedFilter, 'Atlântida');
     expect(find.text('Atlântida FM POA'), findsOneWidget);
+
+    // Toggle Favorites-only button on and off
+    await tester.tap(find.byKey(const Key('favorites_only_toggle')));
+    await tester.pump();
+    expect(controller.favoritesOnly, isTrue);
+    await tester.tap(find.byKey(const Key('favorites_only_toggle')));
+    await tester.pump();
+    expect(controller.favoritesOnly, isFalse);
 
     // Tap Atlântida FM POA to tune & play
     await tester.tap(find.text('Atlântida FM POA'));
     await tester.pump();
     expect(controller.snapshot.currentStation?.id, 'atlantida-poa');
     expect(controller.snapshot.isPlaying, isTrue);
+  });
 
-    controller.dispose();
+  testWidgets('renders mobile portrait (375x667) with zero scroll on top radio panel', (tester) async {
+    tester.view.physicalSize = const Size(375, 667);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    final fakeEngine = FakeRadioAudioEngine();
+    final offlineClient = MockClient((_) async => http.Response('offline', 503));
+    final controller = TunerController(
+      catalogService: StationCatalogService(httpClient: offlineClient),
+      audioEngine: fakeEngine,
+    );
+    addTearDown(controller.dispose);
+    await tester.runAsync(controller.initialize);
+
+    await tester.pumpWidget(RssTunerApp(controller: controller));
+    await tester.pump();
+
+    // Only the stations list is scrollable — top radio panel has ZERO scroll!
+    expect(find.byType(Scrollable), findsOneWidget);
+
+    // Bottom Neon swatch on the top panel is fully visible and tappable without scrolling
+    await tester.tap(find.byKey(const Key('neon_theme_synthwave')));
+    await tester.pump();
+    expect(controller.theme.id, 'synthwave');
   });
 }

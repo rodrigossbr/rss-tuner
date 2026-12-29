@@ -10,12 +10,14 @@ class DigitalRadioDisplay extends StatefulWidget {
     required this.theme,
     required this.snapshot,
     required this.catalogSource,
+    this.compact = false,
     super.key,
   });
 
   final NeonThemePreset theme;
   final TunerSnapshot snapshot;
   final String catalogSource;
+  final bool compact;
 
   @override
   State<DigitalRadioDisplay> createState() => _DigitalRadioDisplayState();
@@ -80,12 +82,16 @@ class _DigitalRadioDisplayState extends State<DigitalRadioDisplay>
       _ => Colors.white54,
     };
 
+    final compact = widget.compact;
+
     return AnimatedContainer(
       duration: const Duration(milliseconds: 280),
-      padding: const EdgeInsets.fromLTRB(14, 10, 14, 8),
+      padding: compact
+          ? const EdgeInsets.fromLTRB(12, 8, 12, 6)
+          : const EdgeInsets.fromLTRB(14, 10, 14, 8),
       decoration: BoxDecoration(
         color: neon.displayBg,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(compact ? 14 : 16),
         border: Border.all(
           color: neon.primary.withValues(alpha: 0.65),
           width: 1.6,
@@ -93,7 +99,7 @@ class _DigitalRadioDisplayState extends State<DigitalRadioDisplay>
         boxShadow: <BoxShadow>[
           BoxShadow(
             color: neon.glow.withValues(alpha: 0.22),
-            blurRadius: 28,
+            blurRadius: compact ? 18 : 28,
             spreadRadius: 1,
           ),
         ],
@@ -103,8 +109,8 @@ class _DigitalRadioDisplayState extends State<DigitalRadioDisplay>
         children: <Widget>[
           // Top digital status LEDs
           Wrap(
-            spacing: 8,
-            runSpacing: 6,
+            spacing: 6,
+            runSpacing: 4,
             alignment: WrapAlignment.spaceBetween,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: <Widget>[
@@ -114,7 +120,7 @@ class _DigitalRadioDisplayState extends State<DigitalRadioDisplay>
                 glowing: status == PlaybackStatus.playing || status == PlaybackStatus.buffering,
               ),
               Wrap(
-                spacing: 6,
+                spacing: 5,
                 children: <Widget>[
                   _LedBadge(
                     label: station?.codec ?? 'AAC HLS',
@@ -130,7 +136,7 @@ class _DigitalRadioDisplayState extends State<DigitalRadioDisplay>
               ),
             ],
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: compact ? 6 : 8),
 
           // Main LCD Frequency + Station Readout
           Row(
@@ -152,15 +158,15 @@ class _DigitalRadioDisplayState extends State<DigitalRadioDisplay>
                               station?.frequency ?? '--.-',
                               style: TextStyle(
                                 fontFamily: 'monospace',
-                                fontSize: 40,
+                                fontSize: compact ? 30 : 40,
                                 fontWeight: FontWeight.w800,
                                 height: 1.0,
-                                letterSpacing: 1.6,
+                                letterSpacing: compact ? 1.2 : 1.6,
                                 color: neon.primary,
                                 shadows: <Shadow>[
                                   Shadow(
                                     color: neon.glow.withValues(alpha: 0.85),
-                                    blurRadius: 16,
+                                    blurRadius: compact ? 12 : 16,
                                   ),
                                 ],
                               ),
@@ -172,46 +178,60 @@ class _DigitalRadioDisplayState extends State<DigitalRadioDisplay>
                           station?.band ?? 'FM',
                           style: TextStyle(
                             fontFamily: 'monospace',
-                            fontSize: 14,
+                            fontSize: compact ? 12 : 14,
                             fontWeight: FontWeight.w700,
-                            letterSpacing: 1.4,
+                            letterSpacing: 1.2,
                             color: neon.secondary,
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 4),
+                    SizedBox(height: compact ? 2 : 4),
                     Text(
                       station?.name ?? 'Selecione uma rádio',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 17.5,
+                      style: TextStyle(
+                        fontSize: compact ? 15 : 17.5,
                         fontWeight: FontWeight.w700,
                         color: Colors.white,
                         letterSpacing: -0.3,
                       ),
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      station != null
-                          ? '${station.city}/${station.state} • ${station.group} — ${station.tagline}'
-                          : 'Grupo RBS (RS) & NSC (SC) • Streaming ao vivo',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        color: Colors.white.withValues(alpha: 0.72),
+                    if (!compact) ...<Widget>[
+                      const SizedBox(height: 2),
+                      Text(
+                        station != null
+                            ? '${station.city}/${station.state} • ${station.group} — ${station.tagline}'
+                            : 'Região Sul (RS • SC • PR) • Streaming ao vivo',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          color: Colors.white.withValues(alpha: 0.72),
+                        ),
                       ),
-                    ),
+                    ] else ...<Widget>[
+                      Text(
+                        station != null
+                            ? '${station.city}/${station.state} • ${station.group}'
+                            : 'Região Sul (RS • SC • PR)',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 10.5,
+                          color: Colors.white.withValues(alpha: 0.68),
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),
               const SizedBox(width: 10),
               // Live Neon VU / Spectrum Analyzer
               SizedBox(
-                width: 92,
-                height: 46,
+                width: compact ? 74 : 92,
+                height: compact ? 34 : 46,
                 child: AnimatedBuilder(
                   animation: _meterController,
                   builder: (context, _) {
@@ -229,9 +249,9 @@ class _DigitalRadioDisplayState extends State<DigitalRadioDisplay>
           ),
 
           if (widget.snapshot.errorMessage != null) ...<Widget>[
-            const SizedBox(height: 6),
+            SizedBox(height: compact ? 4 : 6),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(
                 color: const Color(0xFFEF4444).withValues(alpha: 0.14),
                 borderRadius: BorderRadius.circular(8),
@@ -243,28 +263,31 @@ class _DigitalRadioDisplayState extends State<DigitalRadioDisplay>
                 widget.snapshot.errorMessage!,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 11, color: Color(0xFFFCA5A5)),
+                style: const TextStyle(fontSize: 10.5, color: Color(0xFFFCA5A5)),
               ),
             ),
           ],
 
-          const SizedBox(height: 8),
+          SizedBox(height: compact ? 6 : 8),
           // Digital FM Scale Ruler (88 — 108 MHz)
           _FmDialScale(
             frequencyMhz: station?.frequencyMhz ?? 93.7,
             primary: neon.primary,
             secondary: neon.secondary,
+            compact: compact,
           ),
-          const SizedBox(height: 2),
-          Text(
-            widget.catalogSource,
-            textAlign: TextAlign.right,
-            style: TextStyle(
-              fontFamily: 'monospace',
-              fontSize: 10,
-              color: Colors.white.withValues(alpha: 0.48),
+          if (!compact) ...<Widget>[
+            const SizedBox(height: 2),
+            Text(
+              widget.catalogSource,
+              textAlign: TextAlign.right,
+              style: TextStyle(
+                fontFamily: 'monospace',
+                fontSize: 10,
+                color: Colors.white.withValues(alpha: 0.48),
+              ),
             ),
-          ),
+          ],
         ],
       ),
     );
@@ -393,11 +416,13 @@ class _FmDialScale extends StatelessWidget {
     required this.frequencyMhz,
     required this.primary,
     required this.secondary,
+    this.compact = false,
   });
 
   final double frequencyMhz;
   final Color primary;
   final Color secondary;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -407,7 +432,7 @@ class _FmDialScale extends StatelessWidget {
     return Column(
       children: <Widget>[
         SizedBox(
-          height: 18,
+          height: compact ? 13 : 18,
           child: LayoutBuilder(
             builder: (context, constraints) {
               final width = constraints.maxWidth;

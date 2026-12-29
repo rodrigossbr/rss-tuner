@@ -6,17 +6,20 @@ class NeonThemePicker extends StatelessWidget {
   const NeonThemePicker({
     required this.activeTheme,
     required this.onSelectTheme,
+    this.compact = false,
     super.key,
   });
 
   final NeonThemePreset activeTheme;
   final ValueChanged<NeonThemePreset> onSelectTheme;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
+    final size = compact ? 24.0 : 28.0;
     return Wrap(
-      spacing: 8,
-      runSpacing: 8,
+      spacing: compact ? 6 : 8,
+      runSpacing: compact ? 6 : 8,
       children: NeonThemePreset.presets.map((preset) {
         final selected = preset.id == activeTheme.id;
         return Tooltip(
@@ -31,8 +34,8 @@ class NeonThemePicker extends StatelessWidget {
               onTap: () => onSelectTheme(preset),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
-                width: 28,
-                height: 28,
+                width: size,
+                height: size,
                 padding: const EdgeInsets.all(2.5),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
@@ -63,9 +66,9 @@ class NeonThemePicker extends StatelessWidget {
                     ),
                   ),
                   child: selected
-                      ? const Icon(
+                      ? Icon(
                           Icons.check_rounded,
-                          size: 13,
+                          size: compact ? 11 : 13,
                           color: Colors.black,
                         )
                       : null,
